@@ -2,6 +2,7 @@ package tn.esprit.autolocation.services;
 
 import tn.esprit.autolocation.entities.Contrat;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IContratService {
@@ -16,4 +17,7 @@ public interface IContratService {
     Contrat contratParId(Long idContrat);
 
     List<Contrat> ajouterListe(List<Contrat> contrats);
+
+
+    Contrat ajouterReservation(Contrat c, LocalDate debut);
 }

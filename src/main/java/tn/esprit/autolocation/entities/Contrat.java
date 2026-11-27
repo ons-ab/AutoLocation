@@ -15,8 +15,20 @@ public class Contrat {
     private BigDecimal montantTotal;
     private boolean valide;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     private Reservation reservation;
+
+
+
+
+
+
+
+
+
+
+
+
 
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
     private List<Paiement> paiements;

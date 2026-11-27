@@ -43,4 +43,11 @@ public class VehiculeServiceImpl implements IVehiculeService{
     public List<Vehicule> ajouterListe(List<Vehicule> vehicules) {
         return rrep.saveAll(vehicules);
     }
+
+
+    //@Scheduled(fixedDelay = 5000)
+    //public void fixedDelay() {
+    // System.out.println("Method with fixed Delay");
+    //}
+
 }

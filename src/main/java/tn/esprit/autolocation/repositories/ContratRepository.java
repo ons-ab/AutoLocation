@@ -9,3 +9,5 @@ import tn.esprit.autolocation.entities.Reservation;
 public interface ContratRepository extends JpaRepository<Contrat, Long> {
 
 }
+
+

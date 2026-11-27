@@ -1,6 +1,7 @@
 package tn.esprit.autolocation.services;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocation.entities.Reservation;
 import tn.esprit.autolocation.entities.StatutReservation;
@@ -59,5 +60,13 @@ public class ReservationServiceImpl implements IReservationService{
     }
 
 
+    @Scheduled(cron = "0 */3 * * * *")
+    public void getModeles() {
+        List<Reservation> reservations = rrep.findByStatut(StatutReservation.TERMINEE);
+
+        for (Reservation r : reservations) {
+            System.out.println("Modèle : " + r.getVehicule().getModele());
+        }
+    }
 }
 
