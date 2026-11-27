@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JAVA_HOME'
+        maven 'M2_HOME'
+    }
+
+    environment {
+        IMAGE = 'nessaaa31/onsabdesslem-4fintech4-autolocation'
+        TAG   = "${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+        stage('Build') {
+            steps { sh 'mvn clean package -DskipTests' }
+        }
+        stage('Tests') {
+            steps { sh 'mvn test' }
+        }
+        stage('Docker Build') {
+            steps { sh 'docker build -t $IMAGE:$TAG -t $IMAGE:latest .' }
+        }
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
+                                                  usernameVariable: 'DH_USER',
+                                                  passwordVariable: 'DH_PASS')]) {
+                    sh 'echo $DH_PASS | docker login -u $DH_USER --password-stdin'
