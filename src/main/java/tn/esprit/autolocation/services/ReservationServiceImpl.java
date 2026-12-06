@@ -20,7 +20,15 @@ public class ReservationServiceImpl implements IReservationService{
 
     @Override
     public Reservation ajouterReservation(Reservation reservation) {
-        return rrep.save(reservation);
+        //System.out.println("Start:"+System.currentTimeMillis());
+        Reservation r =rrep.save(reservation);
+        if(r.getDateDebut() == null) {
+            throw new RuntimeException("Date de debut de reservation ne peut pas etre nulle .");
+        }
+        //System.out.println("End:"+System.currentTimeMillis());
+        return r;
+
+
     }
 
     @Override
