@@ -21,6 +21,20 @@ pipeline {
         stage('Tests') {
             steps { sh 'mvn test' }
         }
+        stage('SonarQube') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=AutoLocation -Dsonar.projectName=AutoLocation'
+                }
+            }
+        }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
         stage('Docker Build') {
             steps { sh 'docker build -t $IMAGE:$TAG -t $IMAGE:latest .' }
         }
