@@ -1,0 +1,38 @@
+services:
+  postgres-db:
+    image: postgres:16
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: AutoLoc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - autoloc-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d AutoLoc"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  autolocation:
+    image: nessaaa31/onsabdesslem-4fintech4-autolocation:latest
+    container_name: autolocation-app
+    environment:
+      DB_URL: jdbc:postgresql://postgres-db:5432/AutoLoc
+      DB_USER: postgres
+      DB_PASSWORD: admin
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - autoloc-net
+
+networks:
+  autoloc-net:
+
+volumes:
+  postgres-data:
